@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#05060a">
+<title>ريل فيجن</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#05060a;color:#eafffb;font-family:"Cairo","Tajawal","Segoe UI",system-ui,sans-serif;overflow:hidden}
+#feed{height:100%;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}
+#feed::-webkit-scrollbar{display:none}
+.slide{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;background:#000}
+.slide video{width:100%;height:100%;object-fit:contain;background:#000}
+.vtop{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:linear-gradient(180deg,rgba(0,0,0,.75),rgba(0,0,0,0));pointer-events:none}
+.brand{font-weight:900;font-size:15px;letter-spacing:.5px;background:linear-gradient(90deg,#00ffb2,#37e6ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 18px rgba(0,255,178,.35)}
+.counter{font-size:12px;color:#9fb7b3}
+.vbot{position:absolute;bottom:0;left:0;right:0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0));display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.who{display:flex;flex-direction:column;gap:6px;min-width:0}
+.name{font-weight:800;font-size:16px;text-shadow:0 2px 10px #000}
+.credit{font-size:12px;color:#8fa8a4}
+.src{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#00ffb2;text-decoration:none;border:1px solid rgba(0,255,178,.35);border-radius:999px;padding:5px 10px;width:fit-content;background:rgba(0,255,178,.07)}
+.ctrls{display:flex;flex-direction:column;gap:10px;align-items:center}
+.cbtn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,255,178,.35);background:rgba(6,12,14,.72);color:#00ffb2;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(6px)}
+.cbtn:active{transform:scale(.94)}
+.pause{position:absolute;inset:0;display:none;align-items:center;justify-content:center;pointer-events:none}
+.pause.on{display:flex}
+.pause span{width:74px;height:74px;border-radius:50%;background:rgba(0,0,0,.45);border:1px solid rgba(0,255,178,.5);display:flex;align-items:center;justify-content:center;font-size:26px;color:#00ffb2}
+.hint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:13px;color:#cfe9e4;background:rgba(0,0,0,.55);padding:10px 16px;border-radius:999px;border:1px solid rgba(0,255,178,.25);transition:opacity .5s;pointer-events:none}
+@media(min-width:700px){.slide video{max-width:480px}}
+</style>
+</head>
+<body>
+<div id="feed"></div>
+<script>
+var CLIPS=[
+ {f:'reel-1-sheko-777.mp4',name:'شيكو الجن',title:'عودة كتيبة 777 في فيجن',handle:'sheko719',id:'7723808109453511957'},
+ {f:'reel-2-amr-53.mp4',name:'AMR',title:'كلها بقت بتطير ولا إيه؟',handle:'amr_4o4',id:'7724796583052594453'},
+ {f:'reel-3-ziko.mp4',name:'زيكو اديت',title:'وشي راح مني يا حكومة',handle:'zikoedits9',id:'7714374621205744904'}
+];
+var BASE='https://cdn.jsdelivr.net/gh/jasmine-style/jasmine-style.github.io@main/';
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var list=shuffle(CLIPS.slice());
+var feed=document.getElementById('feed');
+var muted=true;
+list.forEach(function(c,i){
+  var d=document.createElement('section');
+  d.className='slide';
+  var v=document.createElement('video');
+  v.src=BASE+c.f;
+  v.playsInline=true;v.loop=true;v.muted=true;v.preload=(i<2?'auto':'none');
+  v.setAttribute('webkit-playsinline','');
+  d.appendChild(v);
+  var top=document.createElement('div');top.className='vtop';
+  top.innerHTML='<div class="brand">ريل فيجن</div><div class="counter">'+(i+1)+' / '+list.length+'</div>';
+  d.appendChild(top);
+  var bot=document.createElement('div');bot.className='vbot';
+  bot.innerHTML='<div class="who"><div class="name"></div><div class="credit">من حساب '+c.handle+' على تيك توك</div>'+
+    '<a class="src" target="_blank" rel="noopener">الأصل على تيك توك</a></div>'+
+    '<div class="ctrls"><button class="cbtn mute" aria-label="الصوت">🔇</button></div>';
+  bot.querySelector('.name').textContent=c.name+' — '+c.title;
+  bot.querySelector('.src').href='https://www.tiktok.com/@'+c.handle+'/video/'+c.id;
+  d.appendChild(bot);
+  var pz=document.createElement('div');pz.className='pause';pz.innerHTML='<span>▶</span>';d.appendChild(pz);
+  feed.appendChild(d);
+});
+var slides=[].slice.call(document.querySelectorAll('.slide'));
+var vids=slides.map(function(s){return s.querySelector('video');});
+function play(i){
+  vids.forEach(function(v,j){
+    if(j===i){v.muted=muted;var p=v.play();if(p&&p.catch)p.catch(function(){});}
+    else{v.pause();}
+  });
+  // prefetch next
+  var nx=vids[i+1]; if(nx&&nx.preload==='none'){nx.preload='auto';}
+}
+var cur=0;
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){var i=slides.indexOf(e.target);if(i>=0&&i!==cur){cur=i;play(i);}}
+  });
+},{root:feed,threshold:.6});
+slides.forEach(function(s){io.observe(s);});
+play(0);
+// tap to pause/play
+slides.forEach(function(s,i){
+  s.addEventListener('click',function(ev){
+    if(ev.target.closest('.src')||ev.target.closest('.cbtn'))return;
+    var v=vids[i];var pz=s.querySelector('.pause');
+    if(v.paused){v.play();pz.classList.remove('on');}
+    else{v.pause();pz.classList.add('on');}
+  });
+});
+// mute toggle
+document.querySelectorAll('.mute').forEach(function(b){
+  b.addEventListener('click',function(ev){
+    ev.stopPropagation();
+    muted=!muted;
+    vids.forEach(function(v){v.muted=muted;});
+    document.querySelectorAll('.mute').forEach(function(x){x.textContent=muted?'🔇':'🔊';});
+  });
+});
+</script>
+</body>
+</html>
