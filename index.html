@@ -28,6 +28,13 @@ html,body{height:100%;background:#05060a;color:#eafffb;font-family:"Cairo","Taja
 .pause span{width:74px;height:74px;border-radius:50%;background:rgba(0,0,0,.45);border:1px solid rgba(0,255,178,.5);display:flex;align-items:center;justify-content:center;font-size:26px;color:#00ffb2}
 .hint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:13px;color:#cfe9e4;background:rgba(0,0,0,.55);padding:10px 16px;border-radius:999px;border:1px solid rgba(0,255,178,.25);transition:opacity .5s;pointer-events:none}
 @media(min-width:700px){.slide video{max-width:480px}}
+
+@media(min-width:760px){
+  body{background:radial-gradient(circle at 50% 0%,rgba(0,255,178,.10),transparent 60%),#05060a}
+  #feed{width:min(430px,100vw);margin:0 auto;border-left:1px solid rgba(0,255,178,.18);
+    border-right:1px solid rgba(0,255,178,.18);box-shadow:0 0 90px rgba(0,255,178,.14);background:#000}
+  .slide video{max-width:100%}
+}
 </style>
 </head>
 <body>
