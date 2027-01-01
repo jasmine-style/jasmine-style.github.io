@@ -33,33 +33,39 @@ html,body{height:100%;background:#05060a;color:#eafffb;font-family:"Cairo","Taja
 <body>
 <div id="feed"></div>
 <script>
-var CLIPS=[{"f": "full.mp4", "name": "شيكو الجن", "title": "عودة كتيبة 777 في فيجن", "handle": "sheko719", "id": "7723808109453511957"}, {"f": "c2.mp4", "name": "AMR", "title": "كلها بقت بتطير ولا إيه؟", "handle": "amr_4o4", "id": "7724796583052594453"}, {"f": "c3.mp4", "name": "زيكو اديت", "title": "وشي راح مني يا حكومة", "handle": "zikoedits9", "id": "7714374621205744904"}, {"f": "r-7723704784141864244.mp4", "name": "شيكو الجن", "title": "أحلى رجالة مصممين شيكو الجن", "handle": "sheko719", "id": "7723704784141864244"}, {"f": "r-7712281470320069906.mp4", "name": "COMido", "title": "أول رجوع للمعلم خرطوم وأحلى فايت الزرازير", "handle": "comido1", "id": "7712281470320069906"}, {"f": "r-7710062763325869330.mp4", "name": "COMido", "title": "الفلاشة الحلال في سيرفر 3mr vision", "handle": "comido1", "id": "7710062763325869330"}, {"f": "r-7708264647287196949.mp4", "name": "COMido", "title": "جينات ميدوفيتش في فايف إم", "handle": "comido1", "id": "7708264647287196949"}, {"f": "r-7714654185953725717.mp4", "name": "حمو الديزل", "title": "الصدارة بيتي", "handle": "hamo_eldiesel", "id": "7714654185953725717"}, {"f": "r-7710956831123737908.mp4", "name": "حمو الديزل", "title": "الزرازير تمرض ولا تموت", "handle": "hamo_eldiesel", "id": "7710956831123737908"}, {"f": "r-7709786273308822802.mp4", "name": "حمو الديزل", "title": "أحباب ساندي بارت وان", "handle": "hamo_eldiesel", "id": "7709786273308822802"}, {"f": "r-7722941963153968404.mp4", "name": "AMR", "title": "سكينتي دي حامية", "handle": "amr_4o4", "id": "7722941963153968404"}, {"f": "r-7716603014634605830.mp4", "name": "AMR", "title": "الجانب الخفي من ضباط فيجن", "handle": "amr_4o4", "id": "7716603014634605830"}, {"f": "r-7714323129505500437.mp4", "name": "AMR", "title": "مشكلة الـ53 والزرازير مع وزارة الداخلية", "handle": "amr_4o4", "id": "7714323129505500437"}, {"f": "r-7705016866292567317.mp4", "name": "زيكو اديت", "title": "المعلم كارف", "handle": "zikoedits9", "id": "7705016866292567317"}, {"f": "r-7704164797927017748.mp4", "name": "زيكو اديت", "title": "تصرف مش كلاس", "handle": "zikoedits9", "id": "7704164797927017748"}, {"f": "r-7616798474989751559.mp4", "name": "حمو الديزل", "title": "هتلاقي الضرب في كل حتة", "handle": "hamo_eldiesel", "id": "7616798474989751559"}, {"f": "r-7709412949848329479.mp4", "name": "حمو الديزل", "title": "سايقها ومش بكلكس", "handle": "hamo_eldiesel", "id": "7709412949848329479"}, {"f": "r-7708327635042077972.mp4", "name": "حمو الديزل", "title": "الدييييزل", "handle": "hamo_eldiesel", "id": "7708327635042077972"}];
-var BASE='https://cdn.jsdelivr.net/gh/jasmine-style/jasmine-style.github.io@main/';
+var CLIPS=[{"f": "full.mp4", "name": "شيكو الجن", "title": "عودة كتيبة 777 في فيجن", "handle": "sheko719", "id": "7723808109453511957"}, {"f": "c2.mp4", "name": "AMR", "title": "كلها بقت بتطير ولا إيه؟", "handle": "amr_4o4", "id": "7724796583052594453"}, {"f": "c3.mp4", "name": "زيكو اديت", "title": "وشي راح مني يا حكومة", "handle": "zikoedits9", "id": "7714374621205744904"}, {"f": "r-7723704784141864244.mp4", "name": "شيكو الجن", "title": "أحلى رجالة مصممين شيكو الجن", "handle": "sheko719", "id": "7723704784141864244"}, {"f": "r-7712281470320069906.mp4", "name": "COMido", "title": "أول رجوع للمعلم خرطوم وأحلى فايت الزرازير", "handle": "comido1", "id": "7712281470320069906"}, {"f": "r-7710062763325869330.mp4", "name": "COMido", "title": "الفلاشة الحلال في سيرفر 3mr vision", "handle": "comido1", "id": "7710062763325869330"}, {"f": "r-7708264647287196949.mp4", "name": "COMido", "title": "جينات ميدوفيتش في فايف إم", "handle": "comido1", "id": "7708264647287196949"}, {"f": "r-7714654185953725717.mp4", "name": "حمو الديزل", "title": "الصدارة بيتي", "handle": "hamo_eldiesel", "id": "7714654185953725717"}, {"f": "r-7710956831123737908.mp4", "name": "حمو الديزل", "title": "الزرازير تمرض ولا تموت", "handle": "hamo_eldiesel", "id": "7710956831123737908"}, {"f": "r-7709786273308822802.mp4", "name": "حمو الديزل", "title": "أحباب ساندي بارت وان", "handle": "hamo_eldiesel", "id": "7709786273308822802"}, {"f": "r-7722941963153968404.mp4", "name": "AMR", "title": "سكينتي دي حامية", "handle": "amr_4o4", "id": "7722941963153968404"}, {"f": "r-7716603014634605830.mp4", "name": "AMR", "title": "الجانب الخفي من ضباط فيجن", "handle": "amr_4o4", "id": "7716603014634605830"}, {"f": "r-7714323129505500437.mp4", "name": "AMR", "title": "مشكلة الـ53 والزرازير مع وزارة الداخلية", "handle": "amr_4o4", "id": "7714323129505500437"}, {"f": "r-7705016866292567317.mp4", "name": "زيكو اديت", "title": "المعلم كارف", "handle": "zikoedits9", "id": "7705016866292567317"}, {"f": "r-7704164797927017748.mp4", "name": "زيكو اديت", "title": "تصرف مش كلاس", "handle": "zikoedits9", "id": "7704164797927017748"}, {"f": "r-7616798474989751559.mp4", "name": "حمو الديزل", "title": "هتلاقي الضرب في كل حتة", "handle": "hamo_eldiesel", "id": "7616798474989751559"}, {"f": "r-7709412949848329479.mp4", "name": "حمو الديزل", "title": "سايقها ومش بكلكس", "handle": "hamo_eldiesel", "id": "7709412949848329479"}, {"f": "r-7708327635042077972.mp4", "name": "حمو الديزل", "title": "الدييييزل", "handle": "hamo_eldiesel", "id": "7708327635042077972"}, {"f": "r-7721784285400763655.mp4", "name": "AMR", "title": "أنا مين وفين أنا إيه؟", "handle": "amr_4o4", "id": "7721784285400763655"}, {"f": "r-7720671083799629076.mp4", "name": "AMR", "title": "نام وغطيها عمرو الشاذلي بيحميها", "handle": "amr_4o4", "id": "7720671083799629076"}, {"f": "r-7715417082594135302.mp4", "name": "AMR", "title": "أول راب باتل في مدينة فيجن", "handle": "amr_4o4", "id": "7715417082594135302"}, {"f": "r-7719202988748819713.mp4", "name": "AMR", "title": "غيابك طاااال", "handle": "amr_4o4", "id": "7719202988748819713"}, {"f": "r-7718005358614170901.mp4", "name": "AMR", "title": "لو قلبك من نار متجيش ع الخفاش والجزار", "handle": "amr_4o4", "id": "7718005358614170901"}];
+var BASE='https://jasmine-style.github.io/';
+var CLIPS_URL='https://jasmine-style.github.io/clips.json';
 function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
-var list=shuffle(CLIPS.slice());
 var feed=document.getElementById('feed');
 var muted=true;
-list.forEach(function(c,i){
-  var d=document.createElement('section');
-  d.className='slide';
-  var v=document.createElement('video');
-  v.src=BASE+c.f;
-  v.playsInline=true;v.loop=true;v.muted=true;v.preload=(i<2?'auto':'none');
-  v.setAttribute('webkit-playsinline','');
-  d.appendChild(v);
-  var top=document.createElement('div');top.className='vtop';
-  top.innerHTML='<div class="brand">ريل فيجن</div><div class="counter">'+(i+1)+' / '+list.length+'</div>';
-  d.appendChild(top);
-  var bot=document.createElement('div');bot.className='vbot';
-  bot.innerHTML='<div class="who"><div class="name"></div><div class="credit">من حساب '+c.handle+' على تيك توك</div>'+
-    '<a class="src" target="_blank" rel="noopener">الأصل على تيك توك</a></div>'+
-    '<div class="ctrls"><button class="cbtn mute" aria-label="الصوت">🔇</button></div>';
-  bot.querySelector('.name').textContent=c.name+' — '+c.title;
-  bot.querySelector('.src').href='https://www.tiktok.com/@'+c.handle+'/video/'+c.id;
-  d.appendChild(bot);
-  var pz=document.createElement('div');pz.className='pause';pz.innerHTML='<span>▶</span>';d.appendChild(pz);
-  feed.appendChild(d);
+var list=[];
+fetch(CLIPS_URL,{cache:'no-store'}).then(function(r){return r.json();}).then(function(all){
+  list=shuffle(all.slice());
+  list.forEach(function(c,i){
+    var d=document.createElement('section');
+    d.className='slide';
+    var v=document.createElement('video');
+    v.src=BASE+c.f;
+    v.playsInline=true;v.loop=true;v.muted=true;v.preload=(i<2?'auto':'none');
+    v.setAttribute('webkit-playsinline','');
+    d.appendChild(v);
+    var top=document.createElement('div');top.className='vtop';
+    top.innerHTML='<div class="brand">ريل فيجن</div><div class="counter">'+(i+1)+' / '+list.length+'</div>';
+    d.appendChild(top);
+    var bot=document.createElement('div');bot.className='vbot';
+    bot.innerHTML='<div class="who"><div class="name"></div><div class="credit">من حساب '+c.handle+' على تيك توك</div>'+
+      '<a class="src" target="_blank" rel="noopener">الأصل على تيك توك</a></div>'+
+      '<div class="ctrls"><button class="cbtn mute" aria-label="الصوت">🔇</button></div>';
+    bot.querySelector('.name').textContent=c.name+' — '+c.title;
+    bot.querySelector('.src').href='https://www.tiktok.com/@'+c.handle+'/video/'+c.id;
+    d.appendChild(bot);
+    var pz=document.createElement('div');pz.className='pause';pz.innerHTML='<span>▶</span>';d.appendChild(pz);
+    feed.appendChild(d);
+  });
+  init();
 });
+function init(){
 var slides=[].slice.call(document.querySelectorAll('.slide'));
 var vids=slides.map(function(s){return s.querySelector('video');});
 function play(i){
@@ -96,6 +102,7 @@ document.querySelectorAll('.mute').forEach(function(b){
     document.querySelectorAll('.mute').forEach(function(x){x.textContent=muted?'🔇':'🔊';});
   });
 });
+}
 </script>
 </body>
 </html>
